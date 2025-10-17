@@ -31,7 +31,12 @@ export default function ChatPanel() {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
-          messages: [...messages, { role: 'user', text: userMessage }],
+          messages: [
+            {
+              role: 'user',
+              content: userMessage  // ← 改成 content
+            }
+          ],
         }),
       });
 
